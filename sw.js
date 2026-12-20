@@ -15,7 +15,7 @@
      not this worker's.
    The cache name carries the app version: shipping a new version =
    a new worker file = old caches are deleted on activate. */
-var CACHE = 'em-stockroom-v2026.11.04.180';
+var CACHE = 'em-stockroom-v2026.12.20.1';
 var CORE = ['./', './index.html', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function(e){

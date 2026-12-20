@@ -3,337 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grapevine — Everything your store needs, at your fingertips.</title>
-<meta name="description" content="Grapevine is a mobile-first tool built specifically for Wine Rack merchants: product information, inventory tools, promotional updates, educational resources and store information — all in one place.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<title>EM Stockroom — Inventory, counted properly</title>
+<meta name="description" content="EM Stockroom is the inventory app in the Entremate suite for small businesses: what's on hand, what came in, what went out and what got written off — counted properly instead of remembered.">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
   :root{
-    --plum:#5b21b6; --grape:#7c3aed; --ink:#241536; --muted:#5c4a78;
-    --bg:#f3eefc; --panel:#ffffff; --soft:#ece4fb; --line:#e2d6f8;
-    --card-shadow:0 10px 30px rgba(91,33,182,.10),0 2px 6px rgba(91,33,182,.06);
+    --teal:#027a74; --teal-dark:#013b36; --ink:#122b29; --muted:#4c6663;
+    --bg:#eef6f5; --panel:#ffffff; --soft:#dff1ef; --line:#bfdcd9;
+    --card-shadow:0 10px 30px rgba(2,90,84,.10),0 2px 6px rgba(2,90,84,.06);
   }
   *{box-sizing:border-box}
-  body{margin:0;color:var(--ink);
-    background:linear-gradient(180deg,#e9defc 0,#f3eefc 340px,#f6f2fd 100%);
-    font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    font-size:17px;line-height:1.55}
+  body{margin:0;color:var(--ink);background:linear-gradient(180deg,#dff1ef 0,#eef6f5 340px,#f4faf9 100%);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
   .wrap{max-width:860px;margin:0 auto;padding:0 18px 56px}
-  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:no-preference){
-    header,.get3,.glance,.feature,.plain,.moments{animation:rise .6s ease-out both}
-  }
   header{text-align:center;margin:0 -18px;padding:58px 26px 64px;color:#fff;
-    background:radial-gradient(120% 130% at 18% 0%,#8b5cf6 0%,rgba(139,92,246,0) 55%),
-               linear-gradient(150deg,#341060 0%,#5b21b6 58%,#7c3aed 115%);
-    border-radius:0 0 30px 30px;box-shadow:0 18px 42px rgba(52,16,96,.35)}
+    background:radial-gradient(120% 130% at 18% 0%,#0aa79b 0%,rgba(10,167,155,0) 55%),
+               linear-gradient(150deg,var(--teal-dark) 0%,var(--teal) 58%,#0aa79b 115%);
+    border-radius:0 0 30px 30px;box-shadow:0 18px 42px rgba(1,59,54,.35)}
   .hero-icon{width:128px;height:128px;border-radius:30px;margin-bottom:14px;
     box-shadow:0 14px 36px rgba(0,0,0,.38),0 0 0 6px rgba(255,255,255,.16)}
-  .hero-shot{display:block;width:min(320px,82vw);margin:34px auto 0;border-radius:24px;
-    border:6px solid rgba(255,255,255,.92);
-    box-shadow:0 24px 48px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.25),0 0 64px rgba(167,139,250,.45)}
-  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:56px;margin:0;color:#fff;letter-spacing:.5px;
+    text-shadow:0 3px 18px rgba(0,0,0,.30)}
+  .slogan{font-size:22px;font-weight:800;color:#cdeae7;margin:10px 0 0}
+  .lede{max-width:640px;margin:18px auto 0;color:#e6f4f2;font-size:18px}
+  .lede.strong{font-weight:800;font-size:20px;color:#fff}
   .btn{display:inline-block;color:#fff;text-decoration:none;font-weight:800;
-    background:linear-gradient(135deg,var(--grape),var(--plum));
-    padding:15px 28px;border-radius:999px;font-size:17px;
-    box-shadow:0 8px 20px rgba(91,33,182,.35);transition:transform .18s ease,box-shadow .18s ease}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(91,33,182,.42)}
-  .btn.alt{background:linear-gradient(135deg,#8b5cf6,var(--grape))}
+    background:linear-gradient(135deg,#0aa79b,var(--teal));
+    padding:15px 28px;border-radius:999px;font-size:17px;margin-top:26px;
+    box-shadow:0 8px 20px rgba(1,59,54,.35)}
   .btn.ghost{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 8px 20px rgba(0,0,0,.18)}
-  .moments{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
-  @media (max-width:640px){.moments{grid-template-columns:1fr}}
-  .moment{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 24px;
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:31px;color:var(--teal);margin:52px 0 6px;text-align:center}
+  h2::after{content:"";display:block;width:56px;height:4px;border-radius:99px;margin:10px auto 0;
+    background:linear-gradient(90deg,#0aa79b,var(--teal))}
+  .sub{text-align:center;color:var(--muted);margin:0 auto 20px;max-width:620px}
+  .sub.lead{font-size:19px;font-weight:800;color:var(--teal)}
+  .body{max-width:680px;margin:0 auto 14px;color:var(--muted);text-align:center}
+  .body strong{color:var(--ink)}
+  .get3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:26px}
+  @media (max-width:640px){.get3{grid-template-columns:1fr} h1{font-size:44px} header{padding:46px 20px 58px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;
     box-shadow:var(--card-shadow)}
-  .moment .q{font-family:"Marcellus",serif;font-size:23px;color:var(--plum);margin:0 0 6px}
-  .moment .a{margin:0;color:var(--muted)}
-  .moment .a strong{color:var(--ink)}
+  .card h3{margin:0 0 6px;font-size:20px;color:var(--teal)}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
   .glance{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 28px 16px;margin-top:26px;
     box-shadow:var(--card-shadow)}
   .glance ul{list-style:none;margin:0;padding:0;columns:2;column-gap:34px}
   @media (max-width:640px){.glance ul{columns:1}}
   .glance li{position:relative;padding:0 0 10px 24px;color:var(--muted);break-inside:avoid}
   .glance li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:10px;border-radius:50%;
-    background:linear-gradient(135deg,var(--grape),var(--plum));box-shadow:0 1px 4px rgba(91,33,182,.45)}
+    background:linear-gradient(135deg,#0aa79b,var(--teal))}
   .glance li strong{color:var(--ink)}
-  h1{font-family:"Marcellus",serif;font-weight:400;font-size:64px;margin:0;color:#fff;letter-spacing:.5px;
-    text-shadow:0 3px 18px rgba(0,0,0,.30)}
-  .slogan{font-size:23px;font-weight:800;color:#e6dbff;margin:10px 0 0}
-  .lede{max-width:660px;margin:18px auto 0;color:#efe9ff;font-size:18px}
-  .lede.strong{font-weight:800;font-size:20px;color:#fff}
-  .lede.kick{font-weight:800;color:#fff}
-  .lede.kick.big{font-size:26px;margin-top:6px}
-  .lede.close{font-weight:800;font-size:20px;color:#fff}
-  .pull{font-family:"Marcellus",serif;font-size:24px;color:var(--plum);text-align:center;max-width:700px;margin:22px auto 4px;line-height:1.4}
-  h2{font-family:"Marcellus",serif;font-weight:400;font-size:31px;color:var(--plum);margin:52px 0 6px;text-align:center}
-  h2::after{content:"";display:block;width:56px;height:4px;border-radius:99px;margin:10px auto 0;
-    background:linear-gradient(90deg,var(--grape),var(--plum))}
-  .sub{text-align:center;color:var(--muted);margin:0 auto 20px;max-width:620px}
-  .sub.lead{font-size:19px;font-weight:800;color:var(--plum)}
-  .body{max-width:680px;margin:0 auto 14px;color:var(--muted);text-align:center}
-  .body strong{color:var(--ink)}
-  .get3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:26px}
-  @media (max-width:640px){.get3{grid-template-columns:1fr} h1{font-size:47px} header{padding:46px 20px 58px}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;
-    box-shadow:var(--card-shadow);transition:transform .18s ease,box-shadow .18s ease}
-  .card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(91,33,182,.16),0 3px 8px rgba(91,33,182,.08)}
-  .card h3{margin:0 0 6px;font-size:20px;color:var(--plum)}
-  .card p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
-  .card p:last-child{margin-bottom:0}
-  .feature{display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:center;
-    background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:18px;
-    box-shadow:var(--card-shadow)}
-  @media (max-width:640px){.feature{grid-template-columns:1fr}}
-  .feature h3{margin:0 0 8px;font-size:22px;color:var(--plum)}
-  .feature p{margin:0 0 10px;color:var(--muted)}
-  .feature p:last-child{margin-bottom:0}
-  .feature img{width:100%;border-radius:16px;border:1px solid var(--line);display:block;
-    box-shadow:0 8px 22px rgba(36,21,54,.16)}
-  .feature ul,.plain ul{margin:6px 0 10px;padding-left:20px;color:var(--muted)}
-  .feature li,.plain li{padding-bottom:4px}
-  .plain{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:8px 26px 18px;margin-top:18px;
-    box-shadow:var(--card-shadow)}
-  .plain h3{font-size:20px;color:var(--plum);margin:18px 0 4px}
-  .plain p{margin:0 0 10px;color:var(--muted)}
-  .steps{max-width:520px;margin:18px auto 0;text-align:left;background:var(--panel);border:1px solid var(--line);
-    border-radius:22px;padding:22px 28px 14px;box-shadow:var(--card-shadow)}
-  .steps ol{margin:0;padding-left:22px;color:var(--muted)}
-  .steps li{padding-bottom:8px}
-  .steps li strong{color:var(--ink)}
   footer{text-align:center;color:var(--muted);font-size:15px;margin-top:52px;padding-top:22px;
     border-top:1px solid var(--line)}
-  footer a{color:var(--plum);font-weight:700}
-  footer .btn{margin:14px 0 10px}
+  footer a{color:var(--teal);font-weight:700}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <img class="hero-icon" src="icon-512.png" alt="Grapevine’s grape icon">
-    <h1>Grapevine</h1>
-    <p class="slogan">Everything your store needs, at your fingertips.</p>
-    <p class="lede strong">Know your wines. Know your inventory. Help customers with confidence.</p>
-    <p class="lede">Grapevine is a mobile-first tool built specifically for Wine Rack merchants. It brings
-      together the product information, inventory tools, promotion information, educational resources and
-      the store contacts and support resources that you need — information that used to be scattered
-      across different places, now in one convenient platform.</p>
-    <p class="lede">From answering product questions and checking inventory to finding today’s samples,
-      everything you need is within reach.</p>
-    <p class="lede close">Make every day easier, and every customer experience better.</p>
-    <p class="lede kick">Less searching. Less guesswork.</p>
-    <p class="lede kick big">More confidence.</p>
+    <img class="hero-icon" src="icon-512.png" alt="The EM Stockroom app icon">
+    <h1>EM Stockroom</h1>
+    <p class="slogan">Small business. Made easier.</p>
+    <p class="lede strong">Know what you have, where it is, and what it's worth.</p>
+    <p class="lede">EM Stockroom is the inventory app in the Entremate suite. It keeps track of
+      what's on hand, what came in, what went out and what got written off — for any kind of
+      stock, in any kind of small business. Counted properly, instead of remembered.</p>
     <div class="hero-btns">
-      <a class="btn" href="https://grapevineapp.ca/app">Open Grapevine</a>
-      <a class="btn ghost" href="https://grapevineapp.ca/download.html">Download for Android</a>
+      <a class="btn" href="./index.html">Open EM Stockroom</a>
+      <a class="btn ghost" href="./download.html">Get the app</a>
     </div>
-    <img class="hero-shot" src="welcome-card.jpg" alt="A wine's card in Grapevine, showing its sweetness, tannins, acidity, tasting notes and backstock">
   </header>
 
-  <h2>Your store’s entire wine selection, on your phone</h2>
-  <p class="sub lead">More than what’s printed on the shelf tag.</p>
-  <p class="body">A customer wants to know whether a wine is dry or sweet, whether it’s high in tannins,
-    what it tastes like, or what it would pair with at dinner. The shelf tag can only tell you so much —
-    Grapevine fills in the rest, so you can recommend with confidence.</p>
-  <p class="body"><strong>Every bottle has a story. Know what to tell.</strong></p>
+  <h2>Your stock list, always current</h2>
+  <p class="sub lead">Every item, its quantity and its price — in one place.</p>
+  <p class="body">Add the items you carry, set how many you have and what they sell for, and the
+    list stays right as you count, sell and restock. Search finds anything in seconds — by name,
+    brand, category, SKU or barcode.</p>
   <div class="glance">
     <ul>
-      <li><strong>Tannins and acidity</strong> — the structure and character of each wine</li>
-      <li><strong>Sweetness</strong> — where a wine falls on the sweetness scale, at a glance</li>
-      <li><strong>Tasting notes</strong> — know what to expect before you recommend a bottle</li>
-      <li><strong>Grape varieties</strong> — what’s in the bottle, and where it comes from</li>
-      <li><strong>Dietary information</strong> — vegan-friendly and gluten-safe products, clearly marked</li>
-      <li><strong>Food pairings</strong> — wines that complement what your customers are cooking</li>
-      <li><strong>Pricing</strong> — the shelf price and the total cost, including tax and deposit</li>
+      <li><strong>Quantity on hand</strong> — the number the whole business runs on</li>
+      <li><strong>Prices</strong> — the selling price for every item, with promo prices when they're on</li>
+      <li><strong>Barcodes and SKUs</strong> — scan to find and scan to count</li>
+      <li><strong>Categories and brands</strong> — organised the way your business talks about them</li>
+      <li><strong>Counts</strong> — walk the shelves and count, quantities saved as you go</li>
+      <li><strong>Locations</strong> — more than one shop or storeroom? Each keeps its own list</li>
     </ul>
   </div>
-  <p class="body" style="margin-top:18px">Everything you need to turn a product question into a confident recommendation.</p>
-  <p class="body" style="margin-top:14px">And it goes deeper than any single bottle. Search, sort and filter the whole
-    selection by sweetness, tannins, acidity, price, grape variety and size — compare wines, see how they
-    relate to each other, and build real knowledge of everything your store carries. That knowledge turns
-    into more informed recommendations and better experiences for your customers.</p>
-  <p class="pull">“With Grapevine, we’re not just looking up individual bottles; we’re gaining a better
-    understanding of our entire selection.”</p>
 
-  <h2>Built around the questions customers actually ask</h2>
-  <div class="moments">
-    <div class="moment">
-      <p class="q">“Is it tannic or smooth?”</p>
-      <p class="a">Tannin and acidity sit right alongside sweetness and tasting notes, so customers
-        understand what they’re buying before they buy it.</p>
-    </div>
-    <div class="moment">
-      <p class="q">“What wine goes with salmon?”</p>
-      <p class="a">The Food Pairing Finder takes a dish, an ingredient or a cuisine and suggests wines
-        your store actually carries — with the reasons each one works.</p>
-    </div>
-    <div class="moment">
-      <p class="q">“Can I get a case?”</p>
-      <p class="a">Your store’s backstock shows right on the product listing. No trip to the back room
-        just to find out whether a case is there.</p>
-    </div>
-    <div class="moment">
-      <p class="q">“What’s on sample today?”</p>
-      <p class="a">Today’s sampling lineup is one tap away, so you’re ready to talk about the wines
-        customers are about to taste.</p>
-    </div>
-    <div class="moment">
-      <p class="q">“What’s on sale?”</p>
-      <p class="a">Current promotions and pricing live in one place, so you always
-        know what’s happening in your store.</p>
-    </div>
-  </div>
-
-  <h2>Your inventory. Your store. Your numbers.</h2>
-  <p class="sub lead">Inventory, made easier.</p>
-  <p class="body">Product information and inventory tools together — so the team can keep track of what’s
-    available.</p>
-
-  <div class="feature">
-    <div>
-      <h3>Scan. Count. Keep track.</h3>
-      <p>Your phone’s camera scans individual bottles or entire cases.</p>
-      <ul>
-        <li>Count backstock by scanning cases.</li>
-        <li>Inventory records stay separate for each store.</li>
-        <li>Every count is kept in a history you can look back on.</li>
-        <li>Check how much of a product is available in seconds.</li>
-      </ul>
-    </div>
-    <img src="welcome-scan.jpg" alt="Scanning a case's barcode in Grapevine's Inventory mode">
-  </div>
-
-  <h2>Everything happening in your store</h2>
-  <p class="sub lead">Stay informed without hunting for information.</p>
-  <p class="body">Important store information shouldn’t be hard to find. Grapevine gathers the operational
-    resources employees reach for most into one place.</p>
-  <div class="plain">
-    <h3>Promotions</h3>
-    <p>What’s on sale right now, with current pricing.</p>
-    <h3>Daily Sampling</h3>
-    <p>Which wines are scheduled for sampling, so you can prepare to introduce them to customers.</p>
-    <h3>Support Centre</h3>
-    <p>The important Wine Rack contacts, right inside Grapevine:</p>
-    <ul>
-      <li>IT Service Desk</li>
-      <li>POS software and hardware support</li>
-      <li>Operations</li>
-      <li>Marketing</li>
-      <li>Marketplace</li>
-      <li>Distribution</li>
-      <li>Human Resources</li>
-    </ul>
-    <p>Tap a phone number to call, or an email address to write. No more hunting for that small-print
-      contact sheet when you need help.</p>
-  </div>
-
-  <h2>Know more about wine. Every day.</h2>
-  <p class="sub lead">Learning doesn’t have to stop when training ends.</p>
-  <p class="body">A built-in Wine Knowledge resource helps the whole team deepen its understanding of the
-    products on the shelf. Explore topics including:</p>
-  <div class="glance">
-    <ul>
-      <li>The five S’s of wine tasting</li>
-      <li>Understanding sweetness</li>
-      <li>What tannins are and where they come from</li>
-      <li>Acidity and wine structure</li>
-      <li>Proper serving temperatures</li>
-      <li>Wine storage</li>
-      <li>Food and wine pairing</li>
-      <li>Major red and white grape varieties</li>
-    </ul>
-  </div>
-  <p class="body" style="margin-top:18px">New to wine or already knowledgeable — there’s always something more to discover.</p>
-
-  <h2>A little friendly competition never hurts</h2>
-  <p class="sub lead">Learn while you play.</p>
-  <p class="body">Interactive wine games make learning stick: <strong>Wine Trivia</strong> against the clock,
-    <strong>Guess the Wine</strong> from its tasting notes, and the <strong>Pairing Quiz</strong>, matching
-    wines to the dishes they complement.</p>
-  <p class="body">Challenge yourself, sharpen your knowledge, and see how you stack up on the high-score boards.</p>
-
-  <h2>Everything in one place</h2>
-  <p class="sub lead">What Grapevine brings together</p>
-  <div class="glance">
-    <ul>
-      <li>Complete store wine catalogue</li>
-      <li>Product search and barcode scanning</li>
-      <li>Bottle and case scanning</li>
-      <li>Pricing, including tax and deposit</li>
-      <li>Sweetness, tannin and acidity information</li>
-      <li>Tasting notes and grape varieties</li>
-      <li>Vegan-friendly and gluten-safe information</li>
-      <li>Food Pairing Finder</li>
-      <li>Store-specific backstock tracking</li>
-      <li>Inventory count history</li>
-      <li>Current promotions and pricing</li>
-      <li>Daily sampling information</li>
-      <li>Wine Knowledge learning resources</li>
-      <li>Wine games and high-score boards</li>
-      <li>Wine Rack Support Centre contacts</li>
-    </ul>
-  </div>
-  <p class="body" style="margin-top:18px">One convenient place for the information and tools that make working the sales floor easier.</p>
-
-  <h2>Getting started is easy</h2>
-  <p class="sub lead">No complicated installation. No account required to explore.</p>
-  <p class="body">Grapevine runs right in your web browser, on phones, tablets and computers.</p>
+  <h2>Built for the back room, not the boardroom</h2>
   <div class="get3">
     <div class="card">
-      <h3>Option 1: Open in your browser</h3>
-      <p>Simply visit Grapevine and start exploring.</p>
-      <p>No installation required.</p>
-      <a class="btn" href="https://grapevineapp.ca/app">Open Grapevine</a>
+      <h3>Count by scanning</h3>
+      <p>Point the phone camera at a barcode and count cases or singles — no clipboard,
+        no transcribing afterwards.</p>
     </div>
     <div class="card">
-      <h3>Option 2: Add to Home Screen</h3>
-      <p>Make Grapevine feel like an app on your phone.</p>
-      <p><strong>iPhone and iPad:</strong> open Grapevine in Safari, tap the Share button, then Add to Home Screen.</p>
-      <p><strong>Android:</strong> open Grapevine in your browser, tap the three-dot menu, then Add to Home Screen.</p>
+      <h3>See it at a glance</h3>
+      <p>Open the list and see what you have and what it's priced at. Low stock stands out
+        before it becomes an empty shelf.</p>
     </div>
     <div class="card">
-      <h3>Option 3: Download the Android app</h3>
-      <p>Prefer a dedicated app? The Android version offers a more traditional app experience,
-        including its own update process.</p>
-      <p>The download link always provides the newest version.</p>
-      <a class="btn alt" href="https://grapevineapp.ca/download.html">Download for Android</a>
+      <h3>Works with the suite</h3>
+      <p>Stockroom shares its item list with EM POS and EM Books, so a sale at the till is
+        already off your stock and in your books.</p>
     </div>
   </div>
 
-  <h2>Your store, your Grapevine</h2>
-  <p class="body">Grapevine grows store by store, and it works best when each store looks after its own. If your store isn&rsquo;t in Grapevine yet, add it:</p>
-  <div class="steps">
-    <ol>
-      <li><strong>Add your store</strong> to Grapevine.</li>
-      <li><strong>Choose the selection that applies to your store</strong> &mdash; the assortment and store type that fit where you are.</li>
-      <li><strong>Maintain your own stock levels and item availability</strong> for your store, as things change.</li>
-    </ol>
-  </div>
-  <p class="body" style="margin-top:18px">A store that looks after its own list gets accurate backstock and information its whole team can trust.</p>
-
-  <h2>Start exploring Grapevine</h2>
-  <div class="steps">
-    <ol>
-      <li><strong>Open Grapevine.</strong></li>
-      <li><strong>Select your Wine Rack store number</strong> at the top.</li>
-      <li><strong>Search for a wine</strong> or scan a barcode.</li>
-      <li><strong>Explore</strong> the information and tools available.</li>
-    </ol>
-  </div>
-  <p class="body" style="margin-top:18px">It’s that simple. Grapevine was created to make the information
-    Wine Rack merchants need easier to find, understand and use.</p>
-  <p class="pull">Grapevine doesn’t just make information easier to find. It helps us become better wine merchants.</p>
+  <h2>Part of Entremate</h2>
+  <p class="body">EM Stockroom is one of the Entremate programs for small businesses, alongside
+    EM CrewConnect, EM POS, EM Books and EM Manager. Use Stockroom on its own, or together —
+    one sign-in, one shared set of lists.</p>
 
   <footer>
-    <p>Created and maintained by <strong>Michael Benia</strong><br>
-      Wine Rack – Store 358, Kingston, Ontario</p>
-    <p>Questions, suggestions, help with setting up your store, or feedback?<br>
-      <a href="mailto:michael.benia@mail.com">michael.benia@mail.com</a></p>
-    <p><a href="privacy">Privacy policy</a></p>
-    <a class="btn" href="https://grapevineapp.ca/app">Open Grapevine</a>
+    <p><strong>EM Stockroom</strong> · Part of Entremate</p>
+    <p><a href="privacy.html">Privacy policy</a></p>
+    <a class="btn" href="./index.html">Open EM Stockroom</a>
   </footer>
 
 </div>
-<script data-goatcounter="https://grapevine.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
