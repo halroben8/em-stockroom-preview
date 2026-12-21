@@ -29,6 +29,8 @@
     }
   }
   *{box-sizing:border-box}
+  html,body{overflow-x:hidden}
+  img,table{max-width:100%}
   body{margin:0;color:var(--ink);background:var(--bg);
     font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
   .wrap{max-width:920px;margin:0 auto;padding:0 16px 64px}
@@ -54,6 +56,7 @@
   .empty h2{margin:0 0 6px;font-size:21px}
   .empty p{color:var(--muted);margin:0 0 20px}
   .empty button{font-size:17px;padding:12px 22px}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table{width:100%;border-collapse:collapse}
   th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   th{font-size:13px;color:var(--muted);font-weight:600}
@@ -150,6 +153,27 @@
     pointer-events:none;transition:opacity .18s ease,transform .18s ease;
     z-index:80;max-width:92vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* Phones: tighten the page padding, let the toolbar fields wrap
+     sooner, and make the stock table compact enough that a full row
+     (quantity stepper, Edit, Remove) fits a phone screen outright.
+     The .table-scroll wrapper above is the safety net: even if a
+     very long name or code forces the table wider, only the table
+     area scrolls sideways — never the page. */
+  @media (max-width:560px){
+    .wrap{padding:0 10px 48px}
+    .panel{padding:14px 12px}
+    .bar{gap:8px}
+    .bar .grow{min-width:120px}
+    th,td{padding:7px 3px;font-size:14px}
+    td:first-child{min-width:100px}
+    .item-sub{overflow-wrap:anywhere}
+    .stepper{gap:2px}
+    .stepper b{min-width:14px}
+    .stepper button{padding:3px 6px;font-size:14px}
+    .row-actions{white-space:normal}
+    .row-actions button{display:block;padding:5px 6px;font-size:14px}
+    .row-actions button + button{margin-top:6px}
+  }
 </style>
 </head>
 <body>
@@ -229,6 +253,7 @@
       <p>This location is empty. Add your first item to start counting.</p>
       <button id="emptyAddBtn" class="primary" type="button">+ Add item</button>
     </div>
+    <div class="table-scroll">
     <div id="tableWrap" class="hidden">
       <table>
         <thead>
@@ -236,6 +261,7 @@
         </thead>
         <tbody id="itemRows"></tbody>
       </table>
+    </div>
     </div>
     <p id="countLine" class="count"></p>
   </section>

@@ -4,7 +4,7 @@
    lives in the page's own local storage and never passes through
    this worker. Shipping a new version = a new cache name = old
    caches are deleted on activate. */
-var CACHE = 'em-stockroom-v2026.12.20.3';
+var CACHE = 'em-stockroom-v2026.12.20.4';
 var CORE = ['./', './index.html', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './manifest.json'];
 
 self.addEventListener('install', function(e){
