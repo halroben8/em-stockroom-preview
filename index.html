@@ -78,6 +78,78 @@
   .sheet .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
   .hidden{display:none}
   footer{color:var(--muted);font-size:13px;text-align:center;margin-top:34px}
+  .scan-btn svg{width:20px;height:20px;vertical-align:-4px}
+  .scan-form-btn{width:100%;margin-top:8px}
+  /* Barcode scanner — a full-screen camera view over everything.
+     The live camera fills the screen, darkened at the edges, with a
+     clear viewfinder box in the centre: four corner brackets and a
+     scan line across the middle of it. The back arrow (top left)
+     closes it and stops the camera. There is no manual rotation
+     control: decoding is automatic at any angle — sideways, tilted,
+     diagonal or upside down (see the scanner script). If the
+     camera or automatic detection is unavailable, the
+     typed-barcode fallback at the bottom still looks the item up
+     (or offers to add it). */
+  .scanner-overlay{position:fixed;inset:0;z-index:95;background:#051c1a;color:#fff;
+    display:flex;flex-direction:column}
+  .scanner-overlay[hidden]{display:none}
+  /* The back arrow sits in the first column and the title in the
+     middle column; the third column stays empty so the title
+     remains centred. */
+  .scanner-top{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;gap:10px;
+    padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+  .scanner-top h2{margin:0;font-size:19px;font-weight:800;text-align:center}
+  .scanner-back{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);
+    border-radius:999px;padding:0;font:inherit;font-size:23px;font-weight:800;line-height:1;cursor:pointer}
+  .scanner-back:hover,.scanner-back:focus-visible{background:rgba(255,255,255,.3);outline:none}
+  .scanner-stage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
+  .scanner-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .scanner-frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(80vw,440px);height:min(52vw,210px);min-height:150px;
+    box-shadow:0 0 0 999px rgba(3,14,13,.55);border-radius:6px}
+  .scanner-frame i{position:absolute;width:34px;height:34px;border:0 solid #fff}
+  .scanner-frame i.tl{top:-3px;left:-3px;border-top-width:5px;border-left-width:5px;border-top-left-radius:8px}
+  .scanner-frame i.tr{top:-3px;right:-3px;border-top-width:5px;border-right-width:5px;border-top-right-radius:8px}
+  .scanner-frame i.bl{bottom:-3px;left:-3px;border-bottom-width:5px;border-left-width:5px;border-bottom-left-radius:8px}
+  .scanner-frame i.br{bottom:-3px;right:-3px;border-bottom-width:5px;border-right-width:5px;border-bottom-right-radius:8px}
+  /* Camera controls: flashlight + zoom, shown only where the
+     camera track reports the capability — never rendered where
+     unsupported */
+  .scanner-controls{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:8px;z-index:3}
+  .scanner-controls[hidden]{display:none}
+  .scanner-controls button{min-width:48px;min-height:44px;padding:8px 14px;border-radius:999px;
+    background:rgba(4,32,29,.78);color:#fff;border:1.5px solid rgba(255,255,255,.65);
+    font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .scanner-controls button[aria-pressed="true"]{background:#f59e0b;border-color:#f59e0b;color:#1c1005}
+  .scanner-zoom-label{font-size:14px;font-weight:700;color:#fff;min-width:34px;text-align:center;
+    text-shadow:0 1px 4px rgba(0,0,0,.8)}
+  .scanner-line{position:absolute;left:5%;right:5%;top:50%;height:3px;border-radius:2px;
+    transform:translateY(-50%);
+    background:#000;box-shadow:0 0 10px rgba(0,0,0,.9)}
+  .scanner-status{margin:0;padding:12px 18px 0;text-align:center;font-size:14px;color:#bfe8e2;min-height:20px}
+  .scanner-tip{margin:0;padding:10px 18px 0;text-align:center;font-size:13.5px;line-height:1.45;color:#bfe8e2}
+  .scanner-manual{padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
+  .scanner-manual label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:#7fd4cc;margin-bottom:6px}
+  .scanner-manual-row{display:flex;gap:8px}
+  .scanner-manual input{flex:1;min-height:48px;background:#0d2f2c;color:#fff;
+    border:1px solid #2a5a55;font-size:17px;border-radius:10px;padding:8px 10px}
+  .scanner-manual button{flex:none;min-height:48px;background:var(--teal);color:#fff;
+    border:1.5px solid var(--teal);border-radius:10px;padding:10px 18px;
+    font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  /* An item found by scanning is outlined when the list jumps to
+     it, so it is obvious which row the scan landed on */
+  tr.scan-found{outline:3px solid var(--teal);outline-offset:-3px}
+  tr.scan-found td{background:var(--teal-soft)}
+  .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(12px);
+    background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;
+    box-shadow:var(--shadow);font-size:14.5px;font-weight:600;opacity:0;
+    pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+    z-index:80;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -116,6 +188,13 @@
         <option value="price">Price</option>
         <option value="size">Size</option>
       </select>
+    </div>
+    <div>
+      <label aria-hidden="true">&nbsp;</label>
+      <button id="scanBtn" class="scan-btn" type="button" aria-label="Scan barcode" title="Scan barcode">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5H7a2 2 0 0 0-2 2v7"/><path d="M34 5h7a2 2 0 0 1 2 2v7"/><path d="M14 43H7a2 2 0 0 1-2-2v-7"/><path d="M34 43h7a2 2 0 0 0 2-2v-7"/><g fill="currentColor" stroke="none"><rect x="12.5" y="11" width="2.8" height="10"/><rect x="17.6" y="11" width="1.9" height="10"/><rect x="21.6" y="11" width="3.6" height="10"/><rect x="27.2" y="11" width="2.1" height="10"/><rect x="31.4" y="11" width="3.2" height="10"/><rect x="36.6" y="11" width="2.2" height="10"/><rect x="12.5" y="27" width="2.8" height="10"/><rect x="17.6" y="27" width="1.9" height="10"/><rect x="21.6" y="27" width="3.6" height="10"/><rect x="27.2" y="27" width="2.1" height="10"/><rect x="31.4" y="27" width="3.2" height="10"/><rect x="36.6" y="27" width="2.2" height="10"/></g><path d="M7 24h34" stroke-width="3.2"/></svg>
+        Scan
+      </button>
     </div>
     <div>
       <label aria-hidden="true">&nbsp;</label>
@@ -188,6 +267,7 @@
       <div>
         <label for="fSku">Barcode / SKU</label>
         <input id="fSku" type="text" style="width:100%">
+        <button type="button" id="fSkuScan" class="scan-form-btn">Scan barcode with camera</button>
       </div>
       <div>
         <label for="fPrice">Price</label>
@@ -216,6 +296,46 @@
     </div>
   </form>
 </div>
+
+<div class="scanner-overlay" id="scannerOverlay" hidden>
+  <div class="scanner-top">
+    <button type="button" class="scanner-back" id="scannerCancel" aria-label="Back — close the scanner"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 12H4.5"/><path d="M10.5 5.5L4 12l6.5 6.5"/></svg></button>
+    <h2 id="scannerTitle">Scan barcode</h2>
+  </div>
+  <p class="scanner-tip">Hold level, line up the barcode inside the frame, about three to five inches away, hold steady and tap to focus if it&rsquo;s blurry.</p>
+  <div class="scanner-stage">
+    <video id="scannerVideo" playsinline muted autoplay aria-label="Camera view for scanning a barcode"></video>
+    <div class="scanner-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="scanner-line"></span></div>
+    <div class="scanner-controls" id="scannerControls" hidden>
+      <button type="button" id="scannerTorch" aria-pressed="false">Flashlight</button>
+      <button type="button" id="scannerZoomOut" aria-label="Zoom out">&minus;</button>
+      <span class="scanner-zoom-label" id="scannerZoomLabel">1&times;</span>
+      <button type="button" id="scannerZoomIn" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <p class="scanner-status" id="scannerStatus" role="status"></p>
+  <div class="scanner-manual">
+    <label for="scannerManual">No camera? Type the barcode</label>
+    <div class="scanner-manual-row">
+      <input id="scannerManual" type="text" inputmode="numeric" autocomplete="off" placeholder="Barcode number" />
+      <button type="button" id="scannerManualGo">Look up</button>
+    </div>
+  </div>
+</div>
+
+<div id="scanMissOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="scanMissTitle">
+  <div class="sheet">
+    <h2 id="scanMissTitle">Barcode not on file</h2>
+    <p style="margin-top:0">This barcode isn&rsquo;t on file at this location yet. <strong id="scanMissCode"></strong></p>
+    <p style="color:var(--muted)">Add it as a new item with the barcode already filled in, and the next scan will find it here.</p>
+    <div class="actions">
+      <button type="button" id="scanMissCancel">Cancel</button>
+      <button type="button" id="scanMissAdd" class="primary">Add as a new item</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
@@ -340,14 +460,14 @@
 
   /* --- item editor --- */
   var itemOverlay = $('itemOverlay'), itemForm = $('itemForm');
-  function openItemForm(item){
+  function openItemForm(item, prefillSku){
     $('itemFormTitle').textContent = item ? 'Edit item' : 'Add item';
     $('fId').value = item ? item.id : '';
     $('fName').value = item ? item.name : '';
     $('fBrand').value = item ? (item.brand || '') : '';
     $('fCategory').value = item ? (item.category || '') : '';
     $('fSize').value = item ? (item.size || '') : '';
-    $('fSku').value = item ? (item.sku || '') : '';
+    $('fSku').value = item ? (item.sku || '') : (prefillSku || '');
     $('fPrice').value = item ? (item.price != null ? item.price : '') : '';
     $('fQty').value = item ? Number(item.qty || 0) : 0;
     itemOverlay.classList.add('open');
@@ -449,6 +569,618 @@
 
   applyTheme();
   render();
+
+  /* --- barcode scanner ---
+     The full-screen scanner. A successful scan looks the code up
+     in this location's items: a match scrolls into view outlined,
+     with a toast naming it; no match opens the "Barcode not on
+     file" prompt, whose "Add as a new item" opens the item form
+     with the barcode already filled in. Cancel returns to the
+     list without saving anything.
+     The scanner has a second caller: the "Scan barcode with
+     camera" button in the item form, under the Barcode / SKU
+     field. It opens this same scanner with scanForEditor set; a
+     successful scan then fills the form's Barcode / SKU field and
+     returns to the form instead of jumping to an item (see
+     handleScannedCode), and Cancel simply returns to the form.
+     Barcodes are matched after normalising: digits only, and a
+     13-digit EAN with a leading 0 is the same code as its
+     12-digit UPC form, so a scanner that reports either form
+     still finds the item.
+     Detection prefers the browser's built-in BarcodeDetector
+     where it exists (Chrome on Android, newer Safari): that
+     detector is run directly on the live frame first, so browsers
+     whose implementation locates a supported barcode regardless
+     of its in-frame angle get the fastest, orientation-invariant
+     path. Where BarcodeDetector does not exist, a ZXing reader is
+     loaded from a CDN as a fallback; where neither works, the
+     camera view still opens and the typed barcode box at the
+     bottom does the same lookup.
+     Any-angle decoding is automatic on BOTH paths, not just the
+     cardinal turns. Whenever a straight-on frame yields nothing,
+     the loop snapshots that frame once and sweeps the SAME
+     snapshot through a prioritised set of canvas rotations —
+     90 / 270 (sideways), 180 (upside down), then the diagonal
+     corrections ±45, ±30, ±60, ±15 and ±75 degrees — running the
+     detector over each rotated copy until one reads. Because a
+     one-dimensional barcode's axis repeats every 180 degrees,
+     those diagonal corrections bring a barcode at any tilt to
+     within a few degrees of horizontal, which the detector then
+     reads; the sweep repeats on every new frame while the
+     scanner is open, so a diagonal, tilted, sideways or
+     upside-down barcode decodes without the user rotating the
+     phone or tapping anything. The ZXing path runs the same
+     sweep through its canvas decode entry point (with the
+     TRY_HARDER hint set as well). There is deliberately no
+     manual rotation control in the scanner: automatic any-angle
+     decoding is the only orientation handling, and the camera
+     preview is never rotated by the page. */
+  var scannerOverlay = $('scannerOverlay'), scannerVideo = $('scannerVideo'),
+      scannerStatus = $('scannerStatus'), scannerManual = $('scannerManual');
+  var scanStream = null, scanDetector = null, scanTimer = null;
+  var scanActive = false, scanHandled = false, scanZxing = null, scanZxingHints = null;
+  /* The offscreen canvases the decode loops reuse: one holds a
+     snapshot of the current camera frame, the other holds that
+     snapshot redrawn at each candidate rotation. */
+  var scanCanvas = null, scanCtx = null;
+  var scanSnapshot = null, scanSnapshotCtx = null;
+  /* The rotation sweep applied to a frame that did not read
+     straight-on, in the order tried: sideways first (the common
+     miss), then upside down, then the diagonal corrections. */
+  var SCAN_ROTATION_ANGLES = [90, 270, 180, 45, -45, 30, -30, 60, -60, 15, -15, 75, -75];
+  /* Return-to-form mode: set by the item form's "Scan barcode
+     with camera" button before it opens the scanner. While it is
+     set, a successful scan does NOT jump to an item or open the
+     "Barcode not on file" prompt — it fills the form's Barcode /
+     SKU field and returns to the still-open form so the user can
+     Save. Cleared the moment a scan is handled, and by
+     closeScanner() so cancelling out of the scanner can never
+     leave the next ordinary scan in this mode. */
+  var scanForEditor = false;
+  /* Camera controls state */
+  var scanTrack = null, scanCaps = null, scanZoom = 1, scanTorchOn = false, scanFocusTimer = null;
+
+  function setScanStatus(msg){ if(scannerStatus) scannerStatus.textContent = msg || ''; }
+
+  var toastEl = $('toast'), toastTimer = null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 4200);
+  }
+
+  function normalizeBarcode(v){
+    var d = String(v || '').replace(/\D/g, '');
+    if(d.length === 13 && d.charAt(0) === '0') d = d.slice(1);
+    /* An 11-digit read is a UPC-A whose leading zero a decoder
+       dropped — restore it, or the lookup missed a code that is
+       on file */
+    if(d.length === 11) d = '0' + d;
+    return d;
+  }
+  function findItemByBarcode(code){
+    var want = normalizeBarcode(code);
+    if(!want) return null;
+    var items = currentItems();
+    for(var i = 0; i < items.length; i++){
+      if(normalizeBarcode(items[i].sku) === want) return items[i];
+    }
+    return null;
+  }
+  function jumpToItem(item){
+    /* Clear any search or price filter that would hide the found
+       item, then scroll it into view outlined, with a toast
+       naming it */
+    if(searchInput.value) searchInput.value = '';
+    if(maxPriceInput.value) maxPriceInput.value = '';
+    render();
+    var btn = itemRows.querySelector('button[data-act="edit"][data-id="' + item.id + '"]');
+    var tr = (btn && btn.closest) ? btn.closest('tr') : null;
+    if(tr){
+      tr.classList.add('scan-found');
+      if(tr.scrollIntoView) tr.scrollIntoView({ block:'center', behavior:'smooth' });
+      setTimeout(function(){ tr.classList.remove('scan-found'); }, 6000);
+    }
+    showToast('Found: ' + item.name + (item.size ? ' · ' + item.size : ''));
+  }
+
+  /* --- "Barcode not on file" --- */
+  var scanMissOverlay = $('scanMissOverlay'), pendingBarcode = '';
+  function openScanMiss(code){
+    pendingBarcode = code;
+    $('scanMissCode').textContent = code;
+    scanMissOverlay.classList.add('open');
+  }
+  function closeScanMiss(){ scanMissOverlay.classList.remove('open'); }
+  $('scanMissAdd').addEventListener('click', function(){
+    var code = pendingBarcode;
+    closeScanMiss();
+    openItemForm(null, code);
+  });
+  $('scanMissCancel').addEventListener('click', closeScanMiss);
+  scanMissOverlay.addEventListener('click', function(e){ if(e.target === scanMissOverlay) closeScanMiss(); });
+
+  function handleScannedCode(raw){
+    var code = normalizeBarcode(raw);
+    if(!code || scanHandled) return;
+    scanHandled = true;
+    if(scanForEditor){
+      /* Opened from the item form's Barcode / SKU section: the
+         scanned code goes into the form's field — whichever item
+         (if any) it currently belongs to is irrelevant here,
+         because the user is registering it to the item being
+         edited. The form stayed open underneath, so closing the
+         scanner returns straight to it, and the field is focused. */
+      scanForEditor = false;
+      closeScanner();
+      var f = $('fSku');
+      if(f){
+        f.value = code;
+        try{ f.focus({ preventScroll:false }); }catch(e){ try{ f.focus(); }catch(e2){} }
+      }
+      showToast('Barcode ' + code + ' scanned in — tap Save item to keep it.');
+      return;
+    }
+    var item = findItemByBarcode(code);
+    closeScanner();
+    if(item){ jumpToItem(item); }
+    else { openScanMiss(code); }
+  }
+
+  function stopScannerCamera(){
+    scanActive = false;
+    if(scanFocusTimer){ clearInterval(scanFocusTimer); scanFocusTimer = null; }
+    scanTrack = null; scanCaps = null; scanTorchOn = false;
+    var sctl = $('scannerControls'); if(sctl) sctl.hidden = true;
+    var stb = $('scannerTorch'); if(stb) stb.setAttribute('aria-pressed', 'false');
+    if(scanTimer){ clearTimeout(scanTimer); scanTimer = null; }
+    if(scanZxing){ try{ scanZxing.reset(); }catch(e){} scanZxing = null; }
+    if(scanStream){
+      scanStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
+      scanStream = null;
+    }
+    if(scannerVideo){
+      try{ scannerVideo.pause(); }catch(e){}
+      scannerVideo.srcObject = null;
+    }
+  }
+  function closeScanner(){
+    if(scannerOverlay.hidden) return;
+    stopScannerCamera();
+    scannerOverlay.hidden = true;
+    /* Any close — Cancel, Escape, or a handled scan — ends
+       return-to-form mode, so a later ordinary scan from the main
+       Scan button can never fill the form by accident.
+       handleScannedCode reads the flag into its own handling
+       before calling here, so clearing it here is safe. When the
+       item form is still open underneath (the return-to-form
+       case), the body scroll lock below correctly stays on. */
+    scanForEditor = false;
+    if(!itemOverlay.classList.contains('open')) document.body.style.overflow = '';
+  }
+
+  /* Snapshot the current camera frame onto the shared snapshot
+     canvas, capped at 1280 on the long side: the rotation sweep
+     decodes this frame many times over, and at full camera
+     resolution each attempt costs several times more. 1280 is
+     plenty for a barcode lined up in the frame. */
+  function captureScanFrame(){
+    var vw = scannerVideo ? scannerVideo.videoWidth : 0;
+    var vh = scannerVideo ? scannerVideo.videoHeight : 0;
+    if(!vw || !vh || scannerVideo.readyState < 2) return false;
+    if(!scanSnapshot){ scanSnapshot = document.createElement('canvas'); scanSnapshotCtx = scanSnapshot.getContext('2d'); }
+    var sc = Math.min(1, 1280 / Math.max(vw, vh));
+    var dw = Math.max(1, Math.round(vw * sc)), dh = Math.max(1, Math.round(vh * sc));
+    scanSnapshot.width = dw;
+    scanSnapshot.height = dh;
+    scanSnapshotCtx.drawImage(scannerVideo, 0, 0, dw, dh);
+    return true;
+  }
+  /* Draw the snapshotted frame onto the shared canvas turned by
+     deg — any angle, not just right angles. The canvas is sized
+     to the rotated frame's full bounding box, so nothing is
+     clipped away at diagonal angles, and the exposed corners are
+     filled white (the colour of a barcode label) rather than
+     left transparent-black. Returns the canvas, or null before
+     the first snapshot. */
+  function drawScanFrameAtAngle(deg){
+    if(!scanSnapshot) return null;
+    var sw = scanSnapshot.width, sh = scanSnapshot.height;
+    var rad = Math.abs(deg) * Math.PI / 180;
+    var cos = Math.cos(rad), sin = Math.sin(rad);
+    if(!scanCanvas){ scanCanvas = document.createElement('canvas'); scanCtx = scanCanvas.getContext('2d'); }
+    scanCanvas.width = Math.max(1, Math.ceil(sw * cos + sh * sin));
+    scanCanvas.height = Math.max(1, Math.ceil(sw * sin + sh * cos));
+    var ctx = scanCtx;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, scanCanvas.width, scanCanvas.height);
+    ctx.save();
+    ctx.translate(scanCanvas.width / 2, scanCanvas.height / 2);
+    ctx.rotate(deg * Math.PI / 180);
+    ctx.drawImage(scanSnapshot, -sw / 2, -sh / 2, sw, sh);
+    ctx.restore();
+    return scanCanvas;
+  }
+  /* Centre-crop decode canvas: the middle of the frame — roughly
+     the viewfinder box the user is aiming with — cut out,
+     upscaled where it is small, and set on a white pad (a barcode
+     needs its quiet zone). Decoders try this crop FIRST: it
+     throws away the cluttered surroundings and gives the bars
+     more pixels than the full frame does. The full-frame sweeps
+     below still run unchanged when the crop holds nothing. */
+  function scanCenterCropCanvas(){
+    if(!captureScanFrame()) return null;
+    var sw = scanSnapshot.width, sh = scanSnapshot.height;
+    var cw = Math.floor(sw * 0.82), ch = Math.floor(sh * 0.60);
+    if(cw < 40 || ch < 40) return null;
+    var sx = Math.floor((sw - cw) / 2), sy = Math.floor((sh - ch) / 2);
+    var scale = cw < 1280 ? Math.min(2, 1280 / cw) : 1;
+    var pad = Math.floor(24 * scale);
+    var c = document.createElement('canvas');
+    c.width = Math.floor(cw * scale) + pad * 2;
+    c.height = Math.floor(ch * scale) + pad * 2;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(scanSnapshot, sx, sy, cw, ch, pad, pad, Math.floor(cw * scale), Math.floor(ch * scale));
+    return c;
+  }
+  /* The first usable value out of a BarcodeDetector result set,
+     or '' — a detected code with no rawValue is no use to the
+     lookup, so keep looking through the set instead of giving up
+     on the first entry. */
+  function firstDetectedCode(codes){
+    if(!codes) return '';
+    for(var i = 0; i < codes.length; i++){
+      if(codes[i] && codes[i].rawValue) return codes[i].rawValue;
+    }
+    return '';
+  }
+  /* One rotated retry: run the detector over the snapshot drawn
+     at deg. Resolves with the decoded value, or '' if that
+     orientation holds no readable barcode. */
+  function detectFrameAtAngle(deg){
+    var canvas = drawScanFrameAtAngle(deg);
+    if(!canvas || !scanDetector) return Promise.resolve('');
+    return scanDetector.detect(canvas).then(firstDetectedCode).catch(function(){ return ''; });
+  }
+  /* Sweep the snapshotted frame through every candidate rotation
+     in SCAN_ROTATION_ANGLES — sideways, upside down, and the
+     diagonal corrections — until one orientation reads. Resolves
+     true as soon as one orientation decodes and the code has
+     been handled. */
+  function tryRotatedDetect(){
+    if(!captureScanFrame()) return Promise.resolve(false);
+    var i = 0;
+    function step(){
+      if(!scanActive || scanHandled || i >= SCAN_ROTATION_ANGLES.length) return Promise.resolve(false);
+      var deg = SCAN_ROTATION_ANGLES[i++];
+      return detectFrameAtAngle(deg).then(function(code){
+        if(code){ handleScannedCode(code); return true; }
+        return step();
+      }).catch(function(){ return step(); });
+    }
+    return step();
+  }
+  function detectLoop(){
+    if(!scanActive || !scanDetector) return;
+    var again = function(ms){ if(scanActive && !scanHandled) scanTimer = setTimeout(detectLoop, ms); };
+    /* Preferred path first: the browser's own detector over the
+       live frame — where that implementation is orientation-
+       invariant it reads sideways, diagonal and upside-down
+       barcodes right here with no canvas work at all. */
+    scanDetector.detect(scannerVideo).then(function(codes){
+      var direct = firstDetectedCode(codes);
+      if(direct){ handleScannedCode(direct); return; }
+      /* Nothing straight-on in the full frame: try the centre
+         crop (the viewfinder area, upscaled) before the rotation
+         sweep */
+      var crop = scanCenterCropCanvas();
+      var cropTry = crop ? scanDetector.detect(crop).then(firstDetectedCode).catch(function(){ return ''; })
+                         : Promise.resolve('');
+      return cropTry.then(function(cc){
+        if(cc){ handleScannedCode(cc); return; }
+        return tryRotatedDetect().then(function(found){ if(!found) again(200); }, function(){ again(200); });
+      });
+    }).catch(function(){
+      tryRotatedDetect().then(function(found){ if(!found) again(300); }, function(){ again(300); });
+    });
+  }
+  /* The decoded text must be CALLED off a ZXing result —
+     result.getText() — never passed on as the bare getText
+     function reference: a function reference normalises to no
+     digits, so the lookup would silently never happen. Every
+     ZXing decode branch below extracts its text through here. */
+  function zxingResultText(result){
+    try{ return (result && typeof result.getText === 'function') ? result.getText() : ''; }
+    catch(e){ return ''; }
+  }
+  /* Whether ZXing can be fed a canvas directly — either the
+     reader's own decodeFromCanvas, or by building a binary
+     bitmap from the canvas with ZXing's exported classes and
+     decoding that. The any-angle sweep needs one of these: the
+     reader's continuous video decoding cannot be handed a
+     diagonally rotated frame at all. */
+  function zxingCanvasDecodeAvailable(){
+    if(!scanZxing) return false;
+    if(typeof scanZxing.decodeFromCanvas === 'function') return true;
+    return !!(window.ZXing
+      && window.ZXing.HTMLCanvasElementLuminanceSource
+      && window.ZXing.BinaryBitmap
+      && window.ZXing.HybridBinarizer
+      && (typeof scanZxing.decodeBitmap === 'function' || typeof scanZxing.decode === 'function'));
+  }
+  /* Decode one canvas with ZXing, whichever canvas entry point is
+     available. Always resolves/rejects as a promise, whether the
+     underlying call is synchronous or async; a frame with no
+     readable barcode rejects (ZXing's NotFoundException), which
+     the sweep treats as "try the next angle". */
+  function decodeZxingCanvas(canvas){
+    if(!scanZxing || !canvas) return Promise.reject(new Error('no ZXing canvas decode'));
+    try{
+      if(typeof scanZxing.decodeFromCanvas === 'function'){
+        return Promise.resolve(scanZxing.decodeFromCanvas(canvas));
+      }
+      var source = new window.ZXing.HTMLCanvasElementLuminanceSource(canvas);
+      var bitmap = new window.ZXing.BinaryBitmap(new window.ZXing.HybridBinarizer(source));
+      if(typeof scanZxing.decodeBitmap === 'function') return Promise.resolve(scanZxing.decodeBitmap(bitmap));
+      if(typeof scanZxing.decode === 'function') return Promise.resolve(scanZxing.decode(bitmap, scanZxingHints || undefined));
+    }catch(e){ return Promise.reject(e); }
+    return Promise.reject(new Error('no ZXing canvas decode'));
+  }
+  /* The ZXing any-angle loop: the mirror of detectLoop for the
+     fallback path. Each cycle snapshots the current frame once,
+     then tries it straight-on and at every rotation in
+     SCAN_ROTATION_ANGLES — sideways, upside down, and the
+     diagonal corrections — feeding each rotated copy to ZXing as
+     a canvas, until one orientation reads. Then it takes a fresh
+     snapshot and sweeps again, for as long as the scanner stays
+     open. */
+  function zxingAngleLoop(){
+    if(!scanActive || scanHandled || !scanZxing) return;
+    var again = function(ms){ if(scanActive && !scanHandled) scanTimer = setTimeout(zxingAngleLoop, ms); };
+    if(!captureScanFrame()){ again(250); return; }
+    /* Centre crop first — the viewfinder area, upscaled; the
+       full-frame rotation sweep below runs if it holds nothing */
+    var cropCanvas = scanCenterCropCanvas();
+    if(cropCanvas){
+      var sweepSoon = function(){ if(scanActive && !scanHandled) scanTimer = setTimeout(zxingSweep, 0); };
+      decodeZxingCanvas(cropCanvas).then(function(result){
+        if(!scanActive || scanHandled) return;
+        var text = zxingResultText(result);
+        if(text && normalizeBarcode(text)){ handleScannedCode(text); return; }
+        sweepSoon();
+      }).catch(function(){ sweepSoon(); });
+      return;
+    }
+    zxingSweep();
+  }
+  function zxingSweep(){
+    if(!scanActive || scanHandled || !scanZxing) return;
+    var again = function(ms){ if(scanActive && !scanHandled) scanTimer = setTimeout(zxingAngleLoop, ms); };
+    var angles = [0].concat(SCAN_ROTATION_ANGLES);
+    var i = 0, reportedUnusable = false;
+    /* Between attempts, hop through a timer so taps and repaints
+       get an event-loop turn. Chaining the attempts as bare
+       promise continuations starved the screen for the whole
+       sweep. */
+    var stepSoon = function(){ if(scanActive && !scanHandled) scanTimer = setTimeout(step, 0); };
+    function step(){
+      if(!scanActive || scanHandled) return;
+      if(i >= angles.length){ again(180); return; }
+      var canvas = drawScanFrameAtAngle(angles[i++]);
+      if(!canvas){ again(250); return; }
+      decodeZxingCanvas(canvas).then(function(result){
+        if(!scanActive || scanHandled) return;
+        var text = zxingResultText(result);
+        if(text && normalizeBarcode(text)){ handleScannedCode(text); return; }
+        if(text && !reportedUnusable){
+          /* A decode came back but yielded no barcode digits:
+             say so on screen instead of failing silently, and
+             point at the typed-barcode fallback */
+          reportedUnusable = true;
+          setScanStatus('That code couldn\u2019t be read as a barcode \u2014 hold it steady in the frame and try again, or type the number below.');
+        }
+        stepSoon();
+      }).catch(function(){
+        /* No barcode at this angle (or a transient decode error):
+           move on to the next rotation */
+        if(scanActive && !scanHandled) stepSoon();
+      });
+    }
+    step();
+  }
+  function startZxingFallback(){
+    function begin(){
+      try{
+        if(!window.ZXing || !window.ZXing.BrowserMultiFormatReader) throw new Error('no ZXing');
+        /* TRY_HARDER: with this hint set, ZXing works harder on
+           each frame it is given (including retrying it turned
+           counter-clockwise) as well as straight. That alone only
+           covers right-angle turns, though — the diagonal angles
+           come from the canvas rotation sweep in zxingAngleLoop,
+           which feeds this reader one rotated copy of the frame
+           at a time. If the hint enum is somehow absent, fall
+           back to a plain reader rather than failing. */
+        scanZxingHints = null;
+        try{
+          if(window.ZXing.DecodeHintType && typeof Map !== 'undefined'){
+            scanZxingHints = new Map();
+            scanZxingHints.set(window.ZXing.DecodeHintType.TRY_HARDER, true);
+          }
+        }catch(e){ scanZxingHints = null; }
+        scanZxing = scanZxingHints
+          ? new window.ZXing.BrowserMultiFormatReader(scanZxingHints)
+          : new window.ZXing.BrowserMultiFormatReader();
+        /* Preferred on this path too: the any-angle canvas sweep,
+           so sideways, diagonal, tilted and upside-down barcodes
+           are all tried automatically on every frame. */
+        if(zxingCanvasDecodeAvailable()){ zxingAngleLoop(); return; }
+        /* No canvas entry point in this ZXing build: keep the
+           reader's own continuous video decoding as a last resort
+           (straight-on and right-angle turns only) rather than
+           leaving the camera with no automatic decoding at all. */
+        var cb = function(result){
+          if(!result) return;
+          var text = zxingResultText(result);
+          if(text && normalizeBarcode(text)){ handleScannedCode(text); return; }
+          /* A decode came back but yielded no barcode digits:
+             say so on screen instead of failing silently, and
+             point at the typed-barcode fallback */
+          setScanStatus('That code couldn\u2019t be read as a barcode \u2014 hold it steady in the frame and try again, or type the number below.');
+        };
+        if(scanZxing.decodeFromVideoElementContinuously) scanZxing.decodeFromVideoElementContinuously(scannerVideo, cb);
+        else if(scanZxing.decodeFromStream && scanStream) scanZxing.decodeFromStream(scanStream, scannerVideo, cb);
+        else throw new Error('no decode method');
+      }catch(e){
+        setScanStatus('Automatic scanning isn\u2019t supported in this browser \u2014 type the barcode below instead.');
+      }
+    }
+    if(window.ZXing){ begin(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+    s.onload = begin;
+    s.onerror = function(){ setScanStatus('Automatic scanning isn\u2019t supported in this browser \u2014 type the barcode below instead.'); };
+    document.head.appendChild(s);
+  }
+  /* Camera controls */
+  function scanApplyAdvanced(adv){
+    if(!scanTrack || !scanTrack.applyConstraints) return;
+    try{
+      var p = scanTrack.applyConstraints({ advanced: [adv] });
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+  }
+  function scanRefocus(){
+    /* Single-shot first where supported (a fresh focus pull),
+       then back to continuous — some cameras only refocus when
+       the mode is re-asserted */
+    scanApplyAdvanced({ focusMode: 'single-shot' });
+    window.setTimeout(function(){ if(scanActive) scanApplyAdvanced({ focusMode: 'continuous' }); }, 700);
+  }
+  function scanSetupControls(){
+    var box = $('scannerControls');
+    if(!box) return;
+    var torchBtn = $('scannerTorch');
+    var zoomIn = $('scannerZoomIn'), zoomOut = $('scannerZoomOut');
+    var zoomLbl = $('scannerZoomLabel');
+    var hasTorch = !!(scanCaps && scanCaps.torch);
+    var hasZoom = !!(scanCaps && scanCaps.zoom && typeof scanCaps.zoom.max === 'number' && scanCaps.zoom.max > (scanCaps.zoom.min || 1));
+    if(torchBtn) torchBtn.style.display = hasTorch ? '' : 'none';
+    if(zoomIn) zoomIn.style.display = hasZoom ? '' : 'none';
+    if(zoomOut) zoomOut.style.display = hasZoom ? '' : 'none';
+    if(zoomLbl) zoomLbl.style.display = hasZoom ? '' : 'none';
+    box.hidden = !(hasTorch || hasZoom);
+    if(hasZoom){
+      try{
+        var st = scanTrack.getSettings ? scanTrack.getSettings() : null;
+        scanZoom = (st && typeof st.zoom === 'number') ? st.zoom : (scanCaps.zoom.min || 1);
+      }catch(e){ scanZoom = scanCaps.zoom.min || 1; }
+      if(zoomLbl) zoomLbl.textContent = (Math.round(scanZoom * 10) / 10) + '\u00d7';
+    }
+  }
+  function scanZoomBy(dir){
+    if(!scanCaps || !scanCaps.zoom) return;
+    var min = scanCaps.zoom.min || 1, max = scanCaps.zoom.max || 1;
+    var step = Math.max(0.25, (max - min) / 6);
+    scanZoom = Math.min(max, Math.max(min, scanZoom + dir * step));
+    scanApplyAdvanced({ zoom: scanZoom });
+    var lbl = $('scannerZoomLabel');
+    if(lbl) lbl.textContent = (Math.round(scanZoom * 10) / 10) + '\u00d7';
+  }
+  function startScannerCamera(){
+    setScanStatus('');
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      setScanStatus('This browser can\u2019t open a camera here \u2014 type the barcode below instead.');
+      return;
+    }
+    /* Ask for a HIGH-RESOLUTION rear camera: a request with no
+       size at all lets browsers hand back a low default (often
+       640x480 or less), whose soft, upscaled preview would not
+       lock onto a barcode's fine bars at any distance. 1920x1080
+       ideal (not exact) so a camera that cannot do it still opens
+       at its best; if even the ideal request is refused outright,
+       retry once with the plain request before giving up. */
+    var hiRes = { video:{ facingMode:{ ideal:'environment' },
+      width:{ ideal:1920 }, height:{ ideal:1080 }, frameRate:{ ideal:30 } }, audio:false };
+    var plain = { video:{ facingMode:'environment' }, audio:false };
+    function onStream(stream){
+      if(scannerOverlay.hidden){ stream.getTracks().forEach(function(t){ t.stop(); }); return; }
+      scanStream = stream;
+      scannerVideo.srcObject = stream;
+      try{
+        scanTrack = stream.getVideoTracks ? stream.getVideoTracks()[0] : null;
+        scanCaps = (scanTrack && scanTrack.getCapabilities) ? scanTrack.getCapabilities() : null;
+      }catch(e){ scanTrack = null; scanCaps = null; }
+      scanApplyAdvanced({ focusMode: 'continuous' });
+      /* Re-assert continuous focus periodically: some cameras
+         drop the mode after the first frames */
+      if(scanFocusTimer) clearInterval(scanFocusTimer);
+      scanFocusTimer = window.setInterval(function(){ if(scanActive) scanApplyAdvanced({ focusMode: 'continuous' }); }, 3000);
+      scanSetupControls();
+      var played = scannerVideo.play();
+      if(played && played.catch) played.catch(function(){});
+      scanActive = true;
+      if('BarcodeDetector' in window){
+        try{
+          scanDetector = new window.BarcodeDetector({ formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code'] });
+        }catch(e){ scanDetector = null; }
+      }
+      if(scanDetector) detectLoop();
+      else startZxingFallback();
+    }
+    navigator.mediaDevices.getUserMedia(hiRes).then(onStream).catch(function(){
+      if(scannerOverlay.hidden) return;
+      navigator.mediaDevices.getUserMedia(plain).then(onStream).catch(function(){
+        setScanStatus('Camera unavailable \u2014 check the camera permission, or type the barcode below instead.');
+      });
+    });
+  }
+  function openScanner(){
+    scanHandled = false;
+    scanDetector = null;
+    scannerManual.value = '';
+    scannerOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('scannerCancel').focus();
+    startScannerCamera();
+  }
+  $('scanBtn').addEventListener('click', openScanner);
+  $('scannerCancel').addEventListener('click', closeScanner);
+  /* Tap the camera view to refocus; torch + zoom buttons act only
+     where scanSetupControls showed them */
+  if(scannerVideo) scannerVideo.addEventListener('click', function(){ if(scanActive) scanRefocus(); });
+  var torchBtnEl = $('scannerTorch');
+  if(torchBtnEl) torchBtnEl.addEventListener('click', function(){
+    scanTorchOn = !scanTorchOn;
+    torchBtnEl.setAttribute('aria-pressed', scanTorchOn ? 'true' : 'false');
+    scanApplyAdvanced({ torch: scanTorchOn });
+  });
+  var ziEl = $('scannerZoomIn'), zoEl = $('scannerZoomOut');
+  if(ziEl) ziEl.addEventListener('click', function(){ scanZoomBy(1); });
+  if(zoEl) zoEl.addEventListener('click', function(){ scanZoomBy(-1); });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && !scannerOverlay.hidden) closeScanner();
+  });
+  $('scannerManualGo').addEventListener('click', function(){
+    var v = scannerManual.value.trim();
+    if(v){ scanHandled = false; handleScannedCode(v); }
+    else scannerManual.focus();
+  });
+  scannerManual.addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter'){ ev.preventDefault(); $('scannerManualGo').click(); }
+  });
+  /* Scan a barcode into the form's Barcode / SKU field with the
+     camera instead of typing it: opens the scanner in
+     return-to-form mode. The form is NOT closed — the scanner
+     overlays it, and handleScannedCode fills the field and
+     returns here on a successful scan. */
+  $('fSkuScan').addEventListener('click', function(){
+    scanForEditor = true;
+    openScanner();
+  });
 
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){
