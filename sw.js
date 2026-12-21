@@ -1,22 +1,11 @@
-/* EM Stockroom service worker — offline support (Version 2026.11.04.106).
-   Strategy:
-   - The app page (index.html / the site root): network-first. Online,
-     the freshest copy always wins and a copy is kept in the cache;
-     offline, the kept copy opens — so EM Stockroom works with no
-     connection, and a new version still shows up promptly when
-     there IS a connection (no worse than the 10-minute HTTP cache
-     the page already had).
-   - Icons and the PDF documents (manual + impact PDFs): cache-first,
-     refreshed in the background, so they open offline after the
-     first view.
-   - Everything else (above all the Supabase shared list at
-     supabase.co) is never touched: data always goes to the network,
-     and offline data changes are the app page's own outbox's job,
-     not this worker's.
-   The cache name carries the app version: shipping a new version =
-   a new worker file = old caches are deleted on activate. */
-var CACHE = 'em-stockroom-v2026.12.20.1';
-var CORE = ['./', './index.html', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+/* EM Stockroom service worker — offline support.
+   The app page and icons are kept in a versioned cache: online, the
+   freshest copy wins; offline, the kept copy opens. All stock data
+   lives in the page's own local storage and never passes through
+   this worker. Shipping a new version = a new cache name = old
+   caches are deleted on activate. */
+var CACHE = 'em-stockroom-v2026.12.20.2';
+var CORE = ['./', './index.html', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './manifest.json'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(
@@ -39,7 +28,7 @@ self.addEventListener('fetch', function(e){
   var req = e.request;
   if(req.method !== 'GET') return;
   var url = new URL(req.url);
-  if(url.origin !== self.location.origin) return; /* Supabase etc.: straight to network */
+  if(url.origin !== self.location.origin) return;
 
   if(req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')){
     /* App page: network-first, cached copy as the offline fallback */
@@ -55,7 +44,7 @@ self.addEventListener('fetch', function(e){
     return;
   }
 
-  /* Same-origin files (icons, PDFs): cache-first, refresh behind */
+  /* Same-origin files (icons, manifest): cache-first, refresh behind */
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function(hit){
       var net = fetch(req).then(function(res){
